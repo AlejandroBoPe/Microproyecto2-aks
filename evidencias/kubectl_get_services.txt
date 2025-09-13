@@ -1,0 +1,4 @@
+NAME                       TYPE           CLUSTER-IP    EXTERNAL-IP      PORT(S)        AGE    SELECTOR
+image-classifier-service   LoadBalancer   10.0.192.43   130.107.236.86   80:31263/TCP   20h    app=image-classifier
+kubernetes                 ClusterIP      10.0.0.1      <none>           443/TCP        22h    <none>
+my-app                     LoadBalancer   10.0.111.93   130.107.159.23   80:31125/TCP   108m   app=my-app

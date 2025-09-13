@@ -1,0 +1,240 @@
+{
+  "aadProfile": null,
+  "addonProfiles": {
+    "omsagent": {
+      "config": {
+        "logAnalyticsWorkspaceResourceID": "/subscriptions/76b7f0e4-5be5-4972-ab14-55e9b9a0b85b/resourceGroups/DefaultResourceGroup-CCA/providers/Microsoft.OperationalInsights/workspaces/DefaultWorkspace-76b7f0e4-5be5-4972-ab14-55e9b9a0b85b-CCA",
+        "useAADAuth": "true"
+      },
+      "enabled": true,
+      "identity": null
+    }
+  },
+  "agentPoolProfiles": [
+    {
+      "availabilityZones": null,
+      "capacityReservationGroupId": null,
+      "count": 2,
+      "creationData": null,
+      "currentOrchestratorVersion": "1.32.6",
+      "eTag": null,
+      "enableAutoScaling": false,
+      "enableEncryptionAtHost": false,
+      "enableFips": false,
+      "enableNodePublicIp": false,
+      "enableUltraSsd": false,
+      "gatewayProfile": null,
+      "gpuInstanceProfile": null,
+      "gpuProfile": null,
+      "hostGroupId": null,
+      "kubeletConfig": null,
+      "kubeletDiskType": "OS",
+      "linuxOsConfig": null,
+      "maxCount": null,
+      "maxPods": 250,
+      "messageOfTheDay": null,
+      "minCount": null,
+      "mode": "System",
+      "name": "nodepool1",
+      "networkProfile": null,
+      "nodeImageVersion": "AKSUbuntu-2204containerd-202508.20.1",
+      "nodeLabels": null,
+      "nodePublicIpPrefixId": null,
+      "nodeTaints": null,
+      "orchestratorVersion": "1.32",
+      "osDiskSizeGb": 128,
+      "osDiskType": "Managed",
+      "osSku": "Ubuntu",
+      "osType": "Linux",
+      "podIpAllocationMode": null,
+      "podSubnetId": null,
+      "powerState": {
+        "code": "Running"
+      },
+      "provisioningState": "Succeeded",
+      "proximityPlacementGroupId": null,
+      "scaleDownMode": "Delete",
+      "scaleSetEvictionPolicy": null,
+      "scaleSetPriority": null,
+      "securityProfile": {
+        "enableSecureBoot": false,
+        "enableVtpm": false
+      },
+      "spotMaxPrice": null,
+      "status": null,
+      "tags": null,
+      "type": "VirtualMachineScaleSets",
+      "upgradeSettings": {
+        "drainTimeoutInMinutes": null,
+        "maxSurge": "10%",
+        "maxUnavailable": "0",
+        "nodeSoakDurationInMinutes": null,
+        "undrainableNodeBehavior": null
+      },
+      "virtualMachineNodesStatus": null,
+      "virtualMachinesProfile": null,
+      "vmSize": "Standard_A2_v2",
+      "windowsProfile": null,
+      "workloadRuntime": null
+    }
+  ],
+  "aiToolchainOperatorProfile": null,
+  "apiServerAccessProfile": null,
+  "autoScalerProfile": null,
+  "autoUpgradeProfile": {
+    "nodeOsUpgradeChannel": "NodeImage",
+    "upgradeChannel": null
+  },
+  "azureMonitorProfile": {
+    "metrics": null
+  },
+  "azurePortalFqdn": "miclustera-rgkubernetesmp-76b7f0-l5odfp9i.portal.hcp.canadacentral.azmk8s.io",
+  "bootstrapProfile": {
+    "artifactSource": "Direct",
+    "containerRegistryId": null
+  },
+  "currentKubernetesVersion": "1.32.6",
+  "disableLocalAccounts": false,
+  "diskEncryptionSetId": null,
+  "dnsPrefix": "MiClusterA-RGKubernetesMP-76b7f0",
+  "eTag": null,
+  "enableRbac": true,
+  "extendedLocation": null,
+  "fqdn": "miclustera-rgkubernetesmp-76b7f0-l5odfp9i.hcp.canadacentral.azmk8s.io",
+  "fqdnSubdomain": null,
+  "httpProxyConfig": null,
+  "id": "/subscriptions/76b7f0e4-5be5-4972-ab14-55e9b9a0b85b/resourcegroups/RG_Kubernetes_MP/providers/Microsoft.ContainerService/managedClusters/MiClusterAKS",
+  "identity": {
+    "delegatedResources": null,
+    "principalId": "2a37adf0-fbac-429e-907d-c088ca900d04",
+    "tenantId": "693cbea0-4ef9-4254-8977-76e05cb5f556",
+    "type": "SystemAssigned",
+    "userAssignedIdentities": null
+  },
+  "identityProfile": {
+    "kubeletidentity": {
+      "clientId": "3786bf88-d9ba-4ad9-98e4-a5a4eba62bfa",
+      "objectId": "c718deee-0930-4855-af77-ae27808da6b7",
+      "resourceId": "/subscriptions/76b7f0e4-5be5-4972-ab14-55e9b9a0b85b/resourcegroups/MC_RG_Kubernetes_MP_MiClusterAKS_canadacentral/providers/Microsoft.ManagedIdentity/userAssignedIdentities/MiClusterAKS-agentpool"
+    }
+  },
+  "ingressProfile": null,
+  "kubernetesVersion": "1.32",
+  "linuxProfile": {
+    "adminUsername": "azureuser",
+    "ssh": {
+      "publicKeys": [
+        {
+          "keyData": "ssh-rsa AAAAB3NzaC1yc2EAAAADAQABAAABAQDTwJpGrhfX1KguQkrkXAlhZKW/LOwhfmXhh+S/E29Fb1zcugMd7BQ6VqTuZGiY0XXWPON7AS42JgHQAwEm6q7p81cChssfk+IzIUAAdXRQlwPrOP0As5PpTRxzXcHnXB2qb7wVhpVK8LPpwskNWXCY50xw20CBmElPbS4IbU3+SQzCMKGfKtLvkNK6NliSQyZgYn4aYQ/nKdLZHV6UuJZNLV+BET4qwdOzPP7OAuKG325fTkKCEqM7oEHdw50Mq/E/PGFdd+Xk69ekiBuHGrteXpuvpmMLNqxQGPDZ8UB33v2tgM/bW3EqGYX1g7LPXTrfLjQOG+Mkgwov9mJLTFRH"
+        }
+      ]
+    }
+  },
+  "location": "canadacentral",
+  "maxAgentPools": 100,
+  "metricsProfile": {
+    "costAnalysis": {
+      "enabled": false
+    }
+  },
+  "name": "MiClusterAKS",
+  "networkProfile": {
+    "advancedNetworking": null,
+    "dnsServiceIp": "10.0.0.10",
+    "ipFamilies": [
+      "IPv4"
+    ],
+    "loadBalancerProfile": {
+      "allocatedOutboundPorts": null,
+      "backendPoolType": "nodeIPConfiguration",
+      "effectiveOutboundIPs": [
+        {
+          "id": "/subscriptions/76b7f0e4-5be5-4972-ab14-55e9b9a0b85b/resourceGroups/MC_RG_Kubernetes_MP_MiClusterAKS_canadacentral/providers/Microsoft.Network/publicIPAddresses/7e313b74-cf8d-4dda-8b43-b08fa1b2bd5f",
+          "resourceGroup": "MC_RG_Kubernetes_MP_MiClusterAKS_canadacentral"
+        }
+      ],
+      "enableMultipleStandardLoadBalancers": null,
+      "idleTimeoutInMinutes": null,
+      "managedOutboundIPs": {
+        "count": 1,
+        "countIpv6": null
+      },
+      "outboundIPs": null,
+      "outboundIpPrefixes": null
+    },
+    "loadBalancerSku": "standard",
+    "natGatewayProfile": null,
+    "networkDataplane": "azure",
+    "networkMode": null,
+    "networkPlugin": "azure",
+    "networkPluginMode": "overlay",
+    "networkPolicy": "none",
+    "outboundType": "loadBalancer",
+    "podCidr": "10.244.0.0/16",
+    "podCidrs": [
+      "10.244.0.0/16"
+    ],
+    "serviceCidr": "10.0.0.0/16",
+    "serviceCidrs": [
+      "10.0.0.0/16"
+    ],
+    "staticEgressGatewayProfile": null
+  },
+  "nodeProvisioningProfile": {
+    "defaultNodePools": "Auto",
+    "mode": "Manual"
+  },
+  "nodeResourceGroup": "MC_RG_Kubernetes_MP_MiClusterAKS_canadacentral",
+  "nodeResourceGroupProfile": null,
+  "oidcIssuerProfile": {
+    "enabled": false,
+    "issuerUrl": null
+  },
+  "podIdentityProfile": null,
+  "powerState": {
+    "code": "Running"
+  },
+  "privateFqdn": null,
+  "privateLinkResources": null,
+  "provisioningState": "Succeeded",
+  "publicNetworkAccess": null,
+  "resourceGroup": "RG_Kubernetes_MP",
+  "resourceUid": "68c385ab9543f300011fc1fc",
+  "securityProfile": {
+    "azureKeyVaultKms": null,
+    "customCaTrustCertificates": null,
+    "defender": null,
+    "imageCleaner": null,
+    "workloadIdentity": null
+  },
+  "serviceMeshProfile": null,
+  "servicePrincipalProfile": {
+    "clientId": "msi"
+  },
+  "sku": {
+    "name": "Base",
+    "tier": "Free"
+  },
+  "status": null,
+  "storageProfile": {
+    "blobCsiDriver": null,
+    "diskCsiDriver": {
+      "enabled": true
+    },
+    "fileCsiDriver": {
+      "enabled": true
+    },
+    "snapshotController": {
+      "enabled": true
+    }
+  },
+  "supportPlan": "KubernetesOfficial",
+  "systemData": null,
+  "type": "Microsoft.ContainerService/ManagedClusters",
+  "upgradeSettings": null,
+  "windowsProfile": null,
+  "workloadAutoScalerProfile": {
+    "keda": null,
+    "verticalPodAutoscaler": null
+  }
+}

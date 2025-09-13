@@ -1,0 +1,16 @@
+# service.yaml - Servicio para la aplicación clasificadora
+apiVersion: v1
+kind: Service
+metadata:
+  name: image-classifier-service
+  labels:
+    app: image-classifier
+spec:
+  selector:
+    app: image-classifier
+  ports:
+    - protocol: TCP
+      port: 80
+      targetPort: 5000
+      name: http
+  type: LoadBalancer

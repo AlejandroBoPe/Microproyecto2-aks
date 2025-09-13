@@ -1,0 +1,3 @@
+NAME                                CPU(cores)   CPU(%)   MEMORY(bytes)   MEMORY(%)   
+aks-nodepool1-13035778-vmss000000   325m         17%      1406Mi          50%         
+aks-nodepool1-13035778-vmss000001   187m         9%       1669Mi          59%         

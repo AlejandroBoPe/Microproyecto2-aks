@@ -1,0 +1,2 @@
+NAME                                READY   STATUS             RESTARTS   AGE   IP             NODE                                NOMINATED NODE   READINESS GATES
+image-classifier-64995d5df8-n6pch   0/1     ImagePullBackOff   0          20h   10.244.1.199   aks-nodepool1-13035778-vmss000000   <none>           <none>

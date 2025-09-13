@@ -1,0 +1,3 @@
+NAME                                STATUS   ROLES    AGE   VERSION   INTERNAL-IP   EXTERNAL-IP   OS-IMAGE             KERNEL-VERSION      CONTAINER-RUNTIME
+aks-nodepool1-13035778-vmss000000   Ready    <none>   22h   v1.32.6   10.224.0.5    <none>        Ubuntu 22.04.5 LTS   5.15.0-1092-azure   containerd://1.7.28-1
+aks-nodepool1-13035778-vmss000001   Ready    <none>   22h   v1.32.6   10.224.0.4    <none>        Ubuntu 22.04.5 LTS   5.15.0-1092-azure   containerd://1.7.28-1

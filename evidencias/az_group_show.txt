@@ -1,0 +1,11 @@
+{
+  "id": "/subscriptions/76b7f0e4-5be5-4972-ab14-55e9b9a0b85b/resourceGroups/RG_Kubernetes_MP",
+  "location": "canadacentral",
+  "managedBy": null,
+  "name": "RG_Kubernetes_MP",
+  "properties": {
+    "provisioningState": "Succeeded"
+  },
+  "tags": null,
+  "type": "Microsoft.Resources/resourceGroups"
+}

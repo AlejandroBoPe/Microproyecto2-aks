@@ -1,0 +1,58 @@
+Name:             image-classifier-64995d5df8-n6pch
+Namespace:        default
+Priority:         0
+Service Account:  default
+Node:             aks-nodepool1-13035778-vmss000000/10.224.0.5
+Start Time:       Fri, 12 Sep 2025 04:25:45 +0000
+Labels:           app=image-classifier
+                  pod-template-hash=64995d5df8
+Annotations:      <none>
+Status:           Pending
+IP:               10.244.1.199
+IPs:
+  IP:           10.244.1.199
+Controlled By:  ReplicaSet/image-classifier-64995d5df8
+Containers:
+  classifier:
+    Container ID:   
+    Image:          docker.io/openaiassistant/image-classifier-stub:latest
+    Image ID:       
+    Port:           5000/TCP
+    Host Port:      0/TCP
+    State:          Waiting
+      Reason:       ImagePullBackOff
+    Ready:          False
+    Restart Count:  0
+    Limits:
+      cpu:     1
+      memory:  2Gi
+    Requests:
+      cpu:        500m
+      memory:     1Gi
+    Environment:  <none>
+    Mounts:
+      /var/run/secrets/kubernetes.io/serviceaccount from kube-api-access-m5tf9 (ro)
+Conditions:
+  Type                        Status
+  PodReadyToStartContainers   True 
+  Initialized                 True 
+  Ready                       False 
+  ContainersReady             False 
+  PodScheduled                True 
+Volumes:
+  kube-api-access-m5tf9:
+    Type:                    Projected (a volume that contains injected data from multiple sources)
+    TokenExpirationSeconds:  3607
+    ConfigMapName:           kube-root-ca.crt
+    Optional:                false
+    DownwardAPI:             true
+QoS Class:                   Burstable
+Node-Selectors:              <none>
+Tolerations:                 node.kubernetes.io/memory-pressure:NoSchedule op=Exists
+                             node.kubernetes.io/not-ready:NoExecute op=Exists for 300s
+                             node.kubernetes.io/unreachable:NoExecute op=Exists for 300s
+Events:
+  Type     Reason   Age                    From     Message
+  ----     ------   ----                   ----     -------
+  Normal   BackOff  2m3s (x5346 over 20h)  kubelet  Back-off pulling image "docker.io/openaiassistant/image-classifier-stub:latest"
+  Warning  Failed   2m3s (x5346 over 20h)  kubelet  Error: ImagePullBackOff

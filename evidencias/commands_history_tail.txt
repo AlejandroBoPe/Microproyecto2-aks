@@ -1,0 +1,145 @@
+    1  ls
+    2  az aks get-credentials --resource-group RG-Microproyecto --name aks-microproyecto
+    3  az aks get-credentials --resource-group RG_Kubernetes_MP --name MiClusterAKS
+    4  kubectl get nodes
+    5  az aks show --resource-group RG_Kubernetes_MP --name MiClusterAKS --output table
+    6  kubectl get nodes
+    7  kubectl get pods --all-namespaces
+    8  ls
+    9  cd images-classifier
+   10  cd ~
+   11  cd image-classifier
+   12  cd image-classifier\
+   13  mkdir -p image-classifier && cd image-classifier
+   14  ls
+   15  cat > app.py <<'PY'
+   16  from flask import Flask, request, jsonify
+   17  import mxnet as mx
+   18  from mxnet.gluon.model_zoo import vision
+   19  from mxnet import nd
+   20  from PIL import Image
+   21  import numpy as np
+   22  app = Flask(__name__)
+   23  # Cargar el modelo preentrenado (cifrar resnet para CIFAR-10)
+   24  net = vision.get_model('cifar_resnet20_v1', classes=10, pretrained=True)
+   25  net.hybridize()
+   26  class_names = ['airplane', 'automobile', 'bird', 'cat', 'deer',
+   27                 'dog', 'frog', 'horse', 'ship', 'truck']
+   28  def transform_image(file_storage):
+   29      img = Image.open(file_storage).convert('RGB').resize((32, 32))
+   30      arr = np.array(img).astype('float32') / 255.0
+   31      arr = nd.array(arr).transpose((2, 0, 1)).expand_dims(axis=0)
+   32      return arr
+   33  @app.route('/predict', methods=['POST'])
+   34  def predict():
+   35      if 'img' not in request.files:
+   36          return jsonify({'error': 'No image provided'}), 400
+   37      file = request.files['img']
+   38      img = transform_image(file)
+   39      pred = net(img)
+   40      ind = nd.argmax(pred, axis=1)
+   41      prediction = ('The input picture is classified as [%s], with probability %.3f.'
+   42                   % (class_names[ind.asscalar()], nd.softmax(pred)[0][ind].asscalar()))
+   43      return jsonify({'prediction': prediction})
+   44  if __name__ == '__main__':
+   45      app.run(host='0.0.0.0', port=5000)
+   46  PY
+   47  cat > Dockerfile <<'DOCKER'
+   48  FROM python:3.9-slim
+   49  RUN apt-get update && apt-get install -y --no-install-recommends \
+   50      build-essential \
+   51      libgl1 \
+   52      libglib2.0-0 \
+   53      && rm -rf /var/lib/apt/lists/*
+   54  WORKDIR /app
+   55  COPY app.py /app/
+   56  # Instalar dependencias (puede tardar)
+   57  RUN pip install --no-cache-dir flask mxnet gluoncv pillow numpy
+   58  EXPOSE 5000
+   59  CMD ["python", "app.py"]
+   60  DOCKER
+   61  cat > deployment.yaml <<'YAML'
+   62  apiVersion: apps/v1
+   63  kind: Deployment
+   64  metadata:
+   65    name: image-classifier
+   66  spec:
+   67    replicas: 1
+   68    selector:
+   69      matchLabels:
+   70        app: image-classifier
+   71    template:
+   72      metadata:
+   73        labels:
+   74          app: image-classifier
+   75      spec:
+   76        containers:
+   77        - name: classifier
+   78          image: <REGISTRY>/image-classifier:1.0
+   79          ports:
+   80          - containerPort: 5000
+   81          resources:
+   82            requests:
+   83              cpu: "500m"
+   84              memory: "1Gi"
+   85            limits:
+   86              cpu: "1000m"
+   87              memory: "2Gi"
+   88  YAML
+   89  cat > service.yaml <<'YAML'
+   90  apiVersion: v1
+   91  kind: Service
+   92  metadata:
+   93    name: image-classifier-service
+   94  spec:
+   95    type: LoadBalancer
+   96    selector:
+   97      app: image-classifier
+   98    ports:
+   99    - port: 80
+  100      targetPort: 5000
+  101  YAML
+  102  ls
+  103  cd ..
+  104  ACR_NAME=miacrk8s001
+  105  az acr create --resource-group RG_Kubernetes_MP --name $ACR_NAME --sku Basic --location canadacentral
+  106  az acr build --registry $ACR_NAME --image image-classifier:1.0 .
+  107  kubectl create deployment my-app --image=nginx:latest
+  108  kubectl expose deployment my-app --type=LoadBalancer --port=80
+  109  kubectl get deployments
+  110  kubectl get services
+  111  kubectl get pods
+  112  kubectl get services my-app
+  113  curl http://130.107.159.23
+  114  for i in {1..50}; do curl -s http://130.107.159.23 > /dev/null; echo "Request $i completed"; sleep 1; done
+  115  cd image-classifier/
+  116  ls
+  117  nano Dockerfile 
+  118  cd ..
+  119  ls
+  120  qstl get services
+  121  mkdir microproyecto2-aks
+  122  cd microproyecto2-aks/
+  123  git init
+  124  mkdir -p docs/screenshots k8s-manifests/failed-attempts scripts evidencias/azure-portal-screenshots
+  125  nano README.md
+  126  ls
+  127  cd evidencias/
+  128  cd ..
+  129  ls
+  130  nano README.md
+  131  ls
+  132  nano app_stub.py
+  133  ls
+  134  nano Dockerfile
+  135  ls
+  136  cd k8s-manifests/
+  137  nano deployment.yaml
+  138  nano service.yaml
+  139  nano deployment-hello.yaml
+  140  nano service-hello.yaml
+  141  cd ..
+  142  cd evidencias/
+  143  cd ..
+  144  ls
+  145  history | tail -n 200 > evidencias/commands_history_tail.txt

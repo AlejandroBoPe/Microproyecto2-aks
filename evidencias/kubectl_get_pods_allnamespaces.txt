@@ -1,0 +1,26 @@
+NAMESPACE     NAME                                             READY   STATUS             RESTARTS      AGE
+default       image-classifier-64995d5df8-n6pch                0/1     ImagePullBackOff   0             20h
+default       my-app-5c7988c74d-4d52h                          1/1     Running            0             108m
+kube-system   ama-logs-d9cx7                                   3/3     Running            1 (21h ago)   22h
+kube-system   ama-logs-nz4zj                                   3/3     Running            1 (21h ago)   22h
+kube-system   ama-logs-rs-786bbfc64b-vz58s                     2/2     Running            0             22h
+kube-system   azure-cns-fwmzn                                  1/1     Running            0             22h
+kube-system   azure-cns-lswln                                  1/1     Running            0             22h
+kube-system   azure-ip-masq-agent-4mrmc                        1/1     Running            0             22h
+kube-system   azure-ip-masq-agent-fsb9r                        1/1     Running            0             22h
+kube-system   cloud-node-manager-9b2ms                         1/1     Running            0             22h
+kube-system   cloud-node-manager-gvxk4                         1/1     Running            0             22h
+kube-system   coredns-6f776c8fb5-7tvtv                         1/1     Running            0             22h
+kube-system   coredns-6f776c8fb5-jh52b                         1/1     Running            0             22h
+kube-system   coredns-autoscaler-864c4496bf-68vzt              1/1     Running            0             22h
+kube-system   csi-azuredisk-node-flgfc                         3/3     Running            0             22h
+kube-system   csi-azuredisk-node-zphsh                         3/3     Running            0             22h
+kube-system   csi-azurefile-node-hlx5l                         3/3     Running            0             22h
+kube-system   csi-azurefile-node-qf74f                         3/3     Running            0             22h
+kube-system   konnectivity-agent-67d96f885d-d2tbk              1/1     Running            0             21h
+kube-system   konnectivity-agent-67d96f885d-k42gj              1/1     Running            0             21h
+kube-system   konnectivity-agent-autoscaler-6ddd978bfc-78945   1/1     Running            0             22h
+kube-system   kube-proxy-954cl                                 1/1     Running            0             22h
+kube-system   kube-proxy-hrkhg                                 1/1     Running            0             22h
+kube-system   metrics-server-6c4cb48ddc-52gg9                  2/2     Running            0             22h
+kube-system   metrics-server-6c4cb48ddc-6w5mn                  2/2     Running            0             22h
